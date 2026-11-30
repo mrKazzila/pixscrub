@@ -1,0 +1,79 @@
+name: Native release archives
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Cargo.toml', 'Cargo.lock', 'src/**', 'tests/**', '.cargo/**', 'justfile', 'scripts/**', '.github/workflows/release-builds.yml']
+  pull_request:
+    paths: ['Cargo.toml', 'Cargo.lock', 'src/**', 'tests/**', '.cargo/**', 'justfile', 'scripts/**', '.github/workflows/release-builds.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+          components: rustfmt, clippy
+      - name: Install ExifTool (macOS)
+        if: runner.os == 'macOS'
+        run: brew install exiftool
+      - name: Install ExifTool (Ubuntu 24.04)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libimage-exiftool-perl
+      - name: Install ExifTool (Windows Server 2022)
+        if: runner.os == 'Windows'
+        run: choco install exiftool --yes --no-progress
+      - name: Record actual host and tool versions
+        run: |
+          python -c "import platform; print(platform.platform(), platform.machine())"
+          rustc -Vv
+          exiftool -ver
+      - name: Check formatting and Clippy
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+      - name: Check Python helper syntax
+        run: python -m py_compile scripts/release.py scripts/ci_verify.py
+      - name: Test, build release and verify extracted binary via PATH
+        run: python scripts/ci_verify.py --target ${{ matrix.target }}
+        env:
+          PIXSCRUB_REQUIRE_EXIFTOOL: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixscrub-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload verification evidence (including failures)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ matrix.target }}
+          path: verification/
+          if-no-files-found: warn
+          retention-days: 30
