@@ -1,0 +1,37 @@
+# Uncomment the fields you need and replace the examples with your values
+# and run the command from the folder containing your file.
+# {{example_file}} is your file name; --out sets the destination directory.
+# Run init in the folder containing your file and run these examples there.
+#
+# Preview on macOS, Ubuntu and Windows PowerShell:
+# pixscrub tag "{{example_file}}" --tags-file "{{tags_file}}" --out "result" --dry-run
+# Apply the base tags:
+# pixscrub tag "{{example_file}}" --tags-file "{{tags_file}}" --out "result"
+# Apply the social profile (uncomment the profile below first):
+# pixscrub tag "{{example_file}}" --tags-file "{{tags_file}}" --profile social --out "result"
+
+[tags]
+# Fill in and uncomment at least one field before applying tags.
+
+# Common XMP fields: JPEG/JPG, PNG, WebP, HEIC, PDF
+# File title
+# "XMP:Title" = "A walk in the park"
+
+# File description
+# "XMP:Description" = "Trees by the lake"
+
+# File creator
+# "XMP:Creator" = "Image author"
+
+# Keywords as a TOML array
+# "XMP:Subject" = ["nature", "park"]
+
+# Copyright
+# "XMP:Rights" = "All rights reserved"
+
+{{format_tags}}# Optional profile: for --profile social, uncomment both lines
+# below: [profiles.social.tags] and the "XMP:Title" field.
+# The profile overrides matching base fields and inherits the others.
+# Overridden lists are replaced in full.
+# [profiles.social.tags]
+# "XMP:Title" = "A walk for social media"

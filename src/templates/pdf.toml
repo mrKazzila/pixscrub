@@ -1,0 +1,12 @@
+# PDF document fields: PDF only
+# Document title, subject and author
+# "PDF:Title" = "Travel notes"
+# "PDF:Subject" = "Trip description"
+# "PDF:Author" = "Document author"
+
+# Keywords as a TOML array
+# "PDF:Keywords" = ["travel", "notes"]
+
+# Document creation software
+# "PDF:Creator" = "Editor name"
+

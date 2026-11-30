@@ -1,0 +1,10 @@
+# IPTC — JPEG/JPG
+# Title, description, author and copyright
+# "IPTC:ObjectName" = "A walk in the park"
+# "IPTC:Caption-Abstract" = "Trees by the lake"
+# "IPTC:By-line" = "Image author"
+# "IPTC:CopyrightNotice" = "All rights reserved"
+
+# Keywords as a TOML array
+# "IPTC:Keywords" = ["nature", "park"]
+

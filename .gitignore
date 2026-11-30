@@ -1,0 +1,29 @@
+# Rust build products and release output
+/target/
+/dist/
+/verification/
+
+# Local input/output and sample media
+/input/
+result/
+*_out
+*.png
+*.jpg
+*.webp
+*.jpeg
+# Required by include_bytes! and release smoke checks
+!/tests/fixtures/clean.jpg
+
+# Python development helpers
+__pycache__/
+*.py[codz]
+.venv/
+.ruff_cache/
+
+# Local environment and editor state
+.env
+.envrc
+.DS_Store
+.idea/
+.vscode/
+*.log

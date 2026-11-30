@@ -1,0 +1,11 @@
+# PNG text fields: PNG only
+# Title, description, author and copyright
+# "PNG:Title" = "A walk in the park"
+# "PNG:Description" = "Trees by the lake"
+# "PNG:Author" = "Image author"
+# "PNG:Copyright" = "All rights reserved"
+
+# Comment and creation software
+# "PNG:Comment" = "Image note"
+# "PNG:Software" = "Editor name"
+
