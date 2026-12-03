@@ -1,5 +1,29 @@
 # Project state
 
+## GitHub Pages preparation (2026-12-03)
+
+Added a buildless English website in `site/` and a dedicated Pages deployment
+workflow for relevant pushes to `main` or manual dispatch from `main`. Only
+`site/` is published. Publication still requires enabling GitHub Actions as
+the Pages source and a successful deployment; no live deployment is claimed.
+See [the setup and maintenance guide](GITHUB_PAGES.md).
+
+The site explains metadata disclosure, ExifTool-based cleaning, supported
+formats, copies/reports, dry-runs, parallel workers, installation and usage
+on macOS ARM64, Ubuntu 24.04 x86_64 and Windows x64. It explicitly distinguishes
+configured targets from verified OS compatibility, does not invent benchmark
+numbers, and preserves the known lifecycle-test limitation. It describes
+runtime safety boundaries, sensitive report contents and reversible PDF edits.
+An original SVG and a terminal command illustration are labeled as examples,
+not fresh screenshots or executed evidence. Development provenance states
+OpenAI Codex assistance with manual human validation.
+
+Search-facing content includes semantic static HTML, canonical metadata,
+SoftwareApplication JSON-LD, a sitemap and an optional `llms.txt` reference.
+Discovery/rankings are not guaranteed. No CLI behavior, output layout, report
+schema or tag handling changed. No tests, lint, formatting, builds, browser
+checks, benchmarks, install commands or deployment were run for this work.
+
 ## Independent English import (2026-11-30)
 
 This repository imports the tracked project files from `my-pixscrub` at

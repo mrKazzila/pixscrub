@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" fill="none">
+  <title>A photo stays a photo. Its hidden metadata changes.</title>
+  <desc>Illustration of the same mountain image before and after metadata cleaning. GPS coordinates, creator and date are removed; the color profile is retained.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9d8d1"/><stop offset="1" stop-color="#e8e4c9"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1000" height="740" rx="28" fill="#183f36"/>
+  <rect width="1000" height="740" rx="28" fill="url(#grid)"/>
+  <text x="52" y="60" font-family="monospace" font-size="16" fill="#d8f278">THE PHOTO / THE EXTRA INFORMATION</text>
+  <g transform="translate(164 98) rotate(-5 310 160)">
+    <rect x="-12" y="-12" width="644" height="358" rx="12" fill="#f5f1e7"/>
+    <rect width="620" height="306" rx="5" fill="url(#sky)"/>
+    <circle cx="480" cy="68" r="34" fill="#f5edbd"/>
+    <path d="m0 238 146-155 113 128L355 94l197 212H0Z" fill="#678c82"/>
+    <path d="m0 286 210-156 174 176H0Z" fill="#315d50"/>
+    <path d="m304 306 145-153 171 106v47Z" fill="#214b40"/>
+    <path d="m146 83-36 38 32-6 15 13 13-16Z" fill="#eae9d9"/>
+    <path d="m355 94-32 40 31-10 25 14Z" fill="#eae9d9"/>
+    <text x="12" y="333" font-family="monospace" font-size="14" fill="#183f36">weekend.jpg</text>
+    <text x="407" y="333" font-family="monospace" font-size="14" fill="#537467">ILLUSTRATIVE IMAGE</text>
+  </g>
+  <path d="M490 442v43m-8-8 8 8 8-8" stroke="#d8f278" stroke-width="2"/>
+  <rect x="44" y="498" width="440" height="198" rx="12" fill="#f4f0e5"/>
+  <rect x="516" y="498" width="440" height="198" rx="12" fill="#d8f278"/>
+  <g font-family="monospace" font-size="17" fill="#183f36">
+    <text x="68" y="531" font-size="13" letter-spacing="2">BEFORE / EXAMPLE METADATA</text>
+    <text x="68" y="571">GPS       53.9, 27.5667</text>
+    <text x="68" y="603">Creator   Your name</text>
+    <text x="68" y="635">Date      Your capture time</text>
+    <text x="68" y="667">Color     sRGB</text>
+    <text x="540" y="531" font-size="13" letter-spacing="2">AFTER / INTENDED RESULT</text>
+    <text x="540" y="571">GPS       removed</text>
+    <text x="540" y="603">Creator   removed</text>
+    <text x="540" y="635">Date      removed*</text>
+    <text x="540" y="667">Color     retained</text>
+  </g>
+  <text x="44" y="725" font-family="monospace" font-size="12" fill="#cfddd5">*Embedded capture metadata. Filesystem timestamps may still exist. Inspect your actual output.</text>
+</svg>

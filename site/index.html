@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pixscrub — Remove Image Metadata Locally | Rust CLI for macOS, Ubuntu &amp; Windows</title>
+  <meta name="description" content="Remove EXIF, GPS and other image metadata locally with pixscrub, a Rust CLI powered by ExifTool. Batch clean photos, inspect metadata and tag images or PDFs. Installation, safety limits and usage for macOS, Ubuntu and Windows.">
+  <meta name="theme-color" content="#183f36">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mrkazzila.github.io/pixscrub/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="pixscrub facts for language models">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="pixscrub">
+  <meta property="og:title" content="pixscrub — Share the photo. Keep the backstory.">
+  <meta property="og:description" content="Remove image metadata locally, keep your originals, and batch process with Rust + ExifTool. Guides for macOS, Ubuntu and Windows.">
+  <meta property="og:url" content="https://mrkazzila.github.io/pixscrub/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://mrkazzila.github.io/pixscrub/#software",
+    "name": "pixscrub",
+    "url": "https://mrkazzila.github.io/pixscrub/",
+    "description": "A local Rust command-line application using ExifTool to remove image metadata while preserving color-space tags, inspect image and PDF metadata, and apply metadata tags to copies.",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Image metadata command-line tool",
+    "operatingSystem": ["macOS ARM64", "Ubuntu 24.04 x86_64", "Windows x64"],
+    "softwareVersion": "0.1.0",
+    "softwareRequirements": "ExifTool on PATH for metadata processing; Rust and Cargo for source installation",
+    "sameAs": "https://github.com/mrKazzila/pixscrub",
+    "featureList": ["Batch image metadata removal", "Original file preservation", "ICC/color-space tag preservation", "Metadata inspection and JSON output", "Image and PDF tagging", "Dry-run planning", "Parallel workers"]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="header">
+    <a class="brand" href="./" aria-label="pixscrub home"><img src="assets/favicon.svg" width="34" height="34" alt="">pixscrub</a>
+    <nav aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a><a href="#speed">Speed</a><a href="#safety">Safety</a><a href="#install">Install</a><a class="repo" href="https://github.com/mrKazzila/pixscrub">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">A small tool for quieter photos</p>
+        <h1 id="hero-title">Share the photo.<br>Keep the<br>backstory.</h1>
+        <p class="lede">Your photos can carry GPS coordinates, capture times and creator details. <strong>pixscrub removes image metadata locally</strong>, using a Rust CLI and ExifTool. Your originals stay yours.</p>
+        <div class="buttons"><a class="button primary" href="#install">Get pixscrub <span aria-hidden="true">↗</span></a><a class="button" href="#quick-start">See the commands <span aria-hidden="true">↓</span></a></div>
+        <p class="small">macOS · Ubuntu · Windows &nbsp; / &nbsp; No photo upload required</p>
+      </div>
+      <figure>
+        <img src="assets/metadata.svg" alt="Illustrated mountain photo with example GPS, creator and capture date removed, while sRGB color information is retained." width="1000" height="740" fetchpriority="high">
+        <figcaption>Illustrated metadata example, not a CLI screenshot. Actual tags depend on the file and ExifTool support.</figcaption>
+      </figure>
+    </section>
+    <div class="strip" aria-label="Key capabilities"><span>LOCAL PROCESSING</span><span>ORIGINALS PRESERVED</span><span>PARALLEL BATCHES</span><span>JSON REPORTS</span></div>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <p class="eyebrow">01 / The invisible attachment</p>
+      <div class="two">
+        <div><h2 id="problem-title">There is more in a photo than meets the eye.</h2><p class="intro">An image can reveal where it was taken, when it was captured, the device used, or who created it. Resizing a photo or giving it a new filename does not establish that its metadata is gone.</p></div>
+        <div><p>Before posting a photo, sharing a client asset, or exporting a whole folder, you need a repeatable way to inspect and reduce that extra information.</p><p>pixscrub puts <strong>inspection, batch cleaning and consistent tagging</strong> in one command-line workflow. It works on files on your machine, with no built-in upload service or account requirement.</p><p class="small">Metadata removal reduces one source of disclosure. Faces, street signs, documents in frame, filenames and filesystem timestamps can still reveal information.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <p class="eyebrow">02 / A clear path from input to output</p>
+      <h2 id="how-title">Rust handles the workflow.<br>ExifTool handles the metadata.</h2>
+      <p class="intro">pixscrub scans your files, plans safe destinations, runs ExifTool in parallel and writes a report. Cleaning uses ExifTool metadata removal and copies back ICC/color-space tags.</p>
+      <div class="three">
+        <article><span class="number">[01] LOOK FIRST</span><h3>Inspect or preview.</h3><p>Read metadata without modifying the source. Use <code>--dry-run</code> on clean or tag to see planned paths, skips and replacements without writing anything.</p></article>
+        <article><span class="number">[02] MAKE COPIES</span><h3>Choose your output.</h3><p>Write to <code>./result</code> or choose <code>--out</code>. Input filenames and relative folder structure are retained. The source files are preserved.</p></article>
+        <article><span class="number">[03] REVIEW THE RESULT</span><h3>Keep a record.</h3><p>Clean and tag produce <code>pixscrub_report.json</code> with successes, skips and errors. Inspect the finished copies before sharing them.</p></article>
+      </div>
+      <table class="format-table"><caption>Supported file formats by command</caption><thead><tr><th scope="col">Format</th><th scope="col">Clean</th><th scope="col">Tag</th><th scope="col">Inspect</th></tr></thead><tbody>
+        <tr><th scope="row">JPEG / JPG</th><td class="yes">Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">PNG · WebP · HEIC</th><td class="yes">Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">PDF</th><td>Skipped</td><td>Yes</td><td>Yes</td></tr>
+      </tbody></table>
+      <p class="small">Extensions are case-insensitive. Metadata writing depends on the format and ExifTool's support. Color metadata is deliberately retained; this is not a promise to erase every piece of information.</p>
+    </section>
+
+    <section class="section" id="quick-start" aria-labelledby="quick-title">
+      <div class="two">
+        <div><p class="eyebrow">03 / The everyday workflow</p><h2 id="quick-title">Inspect.<br>Clean.<br>Check. Share.</h2><p class="intro">One file or a folder of photos. The same commands work in macOS and Ubuntu shells and Windows PowerShell.</p><p>Install pixscrub and ExifTool using the guide below, then replace <code>./photos</code> with your input path. Quote paths that contain spaces.</p><p>The preview writes no files or reports and does not need ExifTool. Real cleaning writes copies and a JSON report. Reusing an output directory can replace existing output copies and the previous report.</p><a href="https://github.com/mrKazzila/pixscrub/blob/main/docs/CLI.md">Read the full CLI reference ↗</a></div>
+        <figure class="terminal" style="margin:0">
+          <div class="terminal-head"><span aria-hidden="true">● ● ●</span><span>pixscrub / command walkthrough</span></div>
+          <pre><code><span class="comment"># 1. See what a photo contains</span>
+<span class="prompt">$</span> pixscrub inspect "./photos/weekend.jpg"
+
+<span class="comment"># 2. Preview the batch; no writes</span>
+<span class="prompt">$</span> pixscrub clean ./photos --out ./export --dry-run
+
+<span class="comment"># 3. Create cleaned copies</span>
+<span class="prompt">$</span> pixscrub clean ./photos --out ./export
+
+<span class="comment"># 4. Read the metadata on a finished copy</span>
+<span class="prompt">$</span> pixscrub inspect "./export/weekend.jpg"</code></pre>
+          <figcaption class="caption">Illustrative commands, not captured output. Omit the $ prompt when copying.</figcaption>
+        </figure>
+      </div>
+      <details><summary>Apply consistent tags to images or PDF documents</summary><p>Create an editable TOML template, fill in and uncomment at least one field under <code>[tags]</code>, preview, then apply it. Profiles can override base tags; explicit <code>--tag</code> values take precedence.</p><pre><code>pixscrub init --type jpeg "photo-tags.toml"
+# Edit photo-tags.toml before continuing.
+pixscrub tag ./photos --tags-file "photo-tags.toml" --out ./tagged --dry-run
+pixscrub tag ./photos --tags-file "photo-tags.toml" --out ./tagged
+pixscrub tag "./document.pdf" --tag "PDF:Author=Your name" --out ./tagged-pdf</code></pre></details>
+      <details><summary>Use JSON in scripts, or open the interactive menu</summary><p><code>inspect --json</code> sends a JSON array to stdout and diagnostics to stderr. Directory inspection also saves <code>pixscrub_inspect.json</code> in its output directory. With terminal input and output, <code>pixscrub</code> opens the built-in menu. Clean/tag in the menu require confirmation; direct commands do not prompt.</p><pre><code>pixscrub inspect ./photos --json --out ./inspection
+pixscrub</code></pre><p>Exit codes: <code>0</code> success (including skips), <code>1</code> processing failure, <code>2</code> argument/configuration error, <code>130</code> cancellation. Review skips even when the exit code is zero.</p></details>
+    </section>
+
+    <section class="section" id="speed" aria-labelledby="speed-title">
+      <div class="dark">
+        <p class="eyebrow">04 / Speed, without the guesswork</p>
+        <h2 id="speed-title">Built for batches.<br>Measured on your files.</h2>
+        <p class="intro">pixscrub processes files concurrently. The default worker count follows the parallelism available to the process and is capped by the number of supported files. Set <code>--workers</code> to control it.</p>
+        <div class="three">
+          <div><p class="fact">Parallel</p><p class="fact-label">Multiple files can be processed at once.</p></div>
+          <div><p class="fact">Local</p><p class="fact-label">No required image upload or download stage.</p></div>
+          <div><p class="fact">120 s</p><p class="fact-label">Default per-file timeout, not a speed estimate.</p></div>
+        </div>
+        <p><strong>No reproducible throughput benchmark is published in this repository yet.</strong> Rust does not by itself establish faster metadata processing: each file runs through an ExifTool process. Format, file size, storage, ExifTool startup and worker count all affect elapsed time.</p>
+        <details><summary>Measure a batch on macOS, Ubuntu or Windows</summary><p class="small">These commands perform real cleaning. Use a representative input and fresh output directories. On macOS / Ubuntu:</p><pre><code>time pixscrub clean ./photos --out ./timed-export --workers 4 --quiet</code></pre><p class="small">In Windows PowerShell:</p><pre><code>Measure-Command {
+  pixscrub clean .\photos --out .\timed-export --workers 4 --quiet
+}</code></pre><p class="small">Check the exit status and JSON report, and count only successful files when calculating files per second. For comparisons, record OS, CPU, storage, file count/formats/sizes, pixscrub and ExifTool versions, workers and repeated wall-clock timings. Use a different output path for each run. Report timestamps cover processing, not the entire CLI invocation.</p></details>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <p class="eyebrow">05 / Get it running</p>
+      <h2 id="install-title">Install on your machine.</h2>
+      <p class="intro">Two parts: the pixscrub executable and ExifTool on your PATH. The CLI needs neither Python nor uv. Source installation also needs Git, Rust and Cargo.</p>
+      <div class="note"><p><strong>Platform targets, not a blanket compatibility claim.</strong> Native CI is configured for macOS 15 ARM64, Ubuntu 24.04 x86_64 and Windows Server 2022 x64. This does not certify every OS version. Windows 10/11 and older Linux distributions need separate verification. See <a href="https://github.com/mrKazzila/pixscrub/blob/main/docs/RELEASE_BUILDS.md">build evidence and limitations</a>.</p></div>
+      <div class="install-grid">
+        <nav class="install-nav" aria-label="Installation platforms"><a href="#macos">01 &nbsp; macOS</a><a href="#ubuntu">02 &nbsp; Ubuntu</a><a href="#windows">03 &nbsp; Windows</a><a href="#archives">Native archives ↗</a></nav>
+        <div>
+          <article class="os" id="macos">
+            <h3>macOS <span class="badge">APPLE SILICON / ARM64</span></h3>
+            <p>Install <a href="https://brew.sh/">Homebrew</a>, <a href="https://rustup.rs/">Rust and Cargo via rustup</a>, and Apple's command-line developer tools if needed (<code>xcode-select --install</code>). In zsh:</p>
+            <pre><code>brew install exiftool
+git clone https://github.com/mrKazzila/pixscrub.git
+cd pixscrub
+cargo install --locked --path . --root "$HOME/.local"
+
+# Add once to your shell configuration.
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; "$HOME/.zshrc"
+export PATH="$HOME/.local/bin:$PATH"
+
+exiftool -ver
+pixscrub --help
+pixscrub clean "$HOME/Pictures/to-share" --out "$HOME/Pictures/cleaned" --dry-run
+pixscrub clean "$HOME/Pictures/to-share" --out "$HOME/Pictures/cleaned"</code></pre>
+            <p class="small">Replace the example input with a real folder. Intel macOS is not a configured native archive target.</p>
+          </article>
+          <article class="os" id="ubuntu">
+            <h3>Ubuntu <span class="badge">24.04 / X86_64 / GLIBC</span></h3>
+            <p>Install <a href="https://rustup.rs/">Rust and Cargo via rustup</a>. In bash, install the compiler/linker tools, Git and ExifTool, then build pixscrub:</p>
+            <pre><code>sudo apt-get update
+sudo apt-get install -y build-essential git libimage-exiftool-perl
+git clone https://github.com/mrKazzila/pixscrub.git
+cd pixscrub
+cargo install --locked --path . --root "$HOME/.local"
+
+# Add once to your shell configuration.
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; "$HOME/.bashrc"
+export PATH="$HOME/.local/bin:$PATH"
+
+exiftool -ver
+pixscrub --help
+pixscrub clean "$HOME/Pictures/to-share" --out "$HOME/Pictures/cleaned" --dry-run
+pixscrub clean "$HOME/Pictures/to-share" --out "$HOME/Pictures/cleaned"</code></pre>
+            <p class="small">Replace the example input. Ubuntu 24.04 archives are GNU/glibc builds; compatibility with older glibc or other distributions has not been established.</p>
+          </article>
+          <article class="os" id="windows">
+            <h3>Windows <span class="badge">X64 / MSVC</span></h3>
+            <p>Install <a href="https://git-scm.com/downloads/win">Git</a>, <a href="https://rustup.rs/">Rust and Cargo via rustup</a>, and <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">MSVC Build Tools</a> with the C++ components. Reopen PowerShell after installation.</p>
+            <p>Download the Windows x64 package from <a href="https://exiftool.org/">exiftool.org</a>. Extract it to <code>%LOCALAPPDATA%\ExifTool</code>, rename <code>exiftool(-k).exe</code> to <code>exiftool.exe</code>, and keep <code>exiftool_files</code> beside it. Then run:</p>
+            <pre><code>git clone https://github.com/mrKazzila/pixscrub.git
+Set-Location pixscrub
+cargo install --locked --path . --root "$env:LOCALAPPDATA\pixscrub"
+
+$folders = @("$env:LOCALAPPDATA\pixscrub\bin", "$env:LOCALAPPDATA\ExifTool")
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+$newPath = (($userPath -split ';') + $folders | Where-Object { $_ } |
+  Select-Object -Unique) -join ';'
+[Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
+$env:Path = ($folders -join ';') + ';' + $env:Path
+
+exiftool -ver
+pixscrub --help
+pixscrub clean "$HOME\Pictures\to-share" --out "$HOME\Pictures\cleaned" --dry-run
+pixscrub clean "$HOME\Pictures\to-share" --out "$HOME\Pictures\cleaned"</code></pre>
+            <p class="small">Replace the example input. Saved PATH changes apply to new terminals; the snippet also updates this PowerShell process. The configured CI runner is Windows Server 2022, not Windows 10/11.</p>
+          </article>
+        </div>
+      </div>
+      <details id="archives"><summary>Prefer a native archive instead of compiling?</summary><p>After a successful <a href="https://github.com/mrKazzila/pixscrub/actions/workflows/release-builds.yml">Native release archives workflow</a>, download the artifact for your target from the run's Artifacts section (GitHub sign-in may be required). Artifacts are retained for 30 days. Availability depends on a successful run; this site does not promise a published GitHub Release.</p><p>Extract the outer artifact ZIP to find the application archive and SHA256 file. Verify the archive using <code>shasum -a 256</code> on macOS, <code>sha256sum</code> on Ubuntu, or <code>Get-FileHash -Algorithm SHA256</code> in PowerShell, and compare with the supplied checksum. This detects a mismatch; a checksum from the same source is not independent proof of authenticity.</p><p>Then follow the <a href="https://github.com/mrKazzila/pixscrub#prebuilt-native-archives">archive extraction and PATH commands in the README</a>. Install ExifTool separately. Rust, Cargo and build tools are unnecessary when running a prebuilt executable. Check <code>BUILD.txt</code> for the actual host/compiler details.</p></details>
+    </section>
+
+    <section class="section" id="safety" aria-labelledby="safety-title">
+      <p class="eyebrow">06 / Understand the boundary</p>
+      <div class="two">
+        <div><h2 id="safety-title">Less metadata.<br>Still use judgment.</h2><p class="intro">pixscrub is designed to preserve sources and make batch operations reviewable. It is not a sandbox, an anonymization guarantee or a substitute for checking the output.</p><p>These are implementation properties and documented limits, not a claim of an independent security audit.</p><p><a href="https://github.com/mrKazzila/pixscrub/blob/main/docs/PROJECT_STATE.md">Read the current project state ↗</a></p></div>
+        <div>
+          <article class="risk"><h3>Files stay local; reports can be sensitive.</h3><p>The CLI has no built-in upload or telemetry flow. Cloud-synced folders and external tools are outside that boundary. Inspect JSON can contain the metadata you are trying to protect; reports contain paths, errors and, for tagging, applied values. Keep them out of public uploads.</p></article>
+          <article class="risk"><h3>Originals are preserved; output copies can be replaced.</h3><p>The batch plan checks source/destination aliases, hard links and output collisions. Nested symlinks are skipped; the top-level input symlink is resolved. Successful writes replace output copies via adjacent temporary files. Use <code>--dry-run</code> and a dedicated output folder. Runtime error protection does not guarantee durability after power loss.</p></article>
+          <article class="risk"><h3>ExifTool processes the file with your permissions.</h3><p>Install ExifTool from a trusted source, keep it updated, check which executable your PATH selects, and run without administrator privileges. The CLI invokes processes without a shell and validates tag keys, but neither Rust nor argument validation isolates a vulnerable parser or a malicious executable. Process untrusted files in an isolated environment when appropriate.</p></article>
+          <article class="risk"><h3>Metadata cleaning has limits.</h3><p>ICC/color-space tags are intentionally retained. Visible image content, filenames and filesystem information are not anonymized. Do not equate an empty-looking metadata summary with proof that no identifying information remains. Inspect actual copies and share only the intended outputs.</p></article>
+          <article class="risk"><h3>PDF tagging is not secure redaction.</h3><p>PDF cleaning is unsupported. ExifTool PDF edits are reversible because the original information can remain in the file. Changing an author or title is not a way to securely erase previous PDF metadata. See <a href="https://exiftool.org/TagNames/PDF.html">ExifTool's PDF caveat</a>.</p></article>
+          <article class="risk"><h3>Cancellation needs transparent evidence.</h3><p>The implementation is designed to stop active processes and preserve unfinished destinations on Ctrl+C; completed copies stay. The imported source records an unresolved lifecycle-test failure, and Windows console Ctrl+C is not verified by the recorded timeout test. Historical results do not certify this checkout. See <a href="https://github.com/mrKazzila/pixscrub/blob/main/docs/PROJECT_STATE.md">the known failure and evidence</a>.</p></article>
+        </div>
+      </div>
+      <aside class="provenance" aria-labelledby="ai-title"><div><p class="eyebrow">Development provenance</p><h3 id="ai-title">Built with AI.<br>Validated by a human.</h3></div><p>pixscrub was created with the assistance of <strong>OpenAI Codex</strong>, with manual human validation. AI assistance is part of the development process; it does not imply a security audit or complete platform verification. The repository records historical checks, known failures and the limits of available evidence.</p></aside>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <p class="eyebrow">07 / Quick answers</p><h2 id="faq-title">A few things to know.</h2>
+      <details><summary>How do I remove GPS and EXIF metadata from photos?</summary><p>Install pixscrub and ExifTool, preview with <code>pixscrub clean ./photos --out ./export --dry-run</code>, then run the same command without <code>--dry-run</code>. Inspect the output copies. JPEG, PNG, WebP and HEIC are supported by clean; ICC/color-space tags are retained.</p></details>
+      <details><summary>Does pixscrub upload my photos or use AI to process them?</summary><p>No built-in upload or AI inference is used for metadata processing. The Rust executable runs ExifTool locally. OpenAI Codex assisted development of the tool; it does not receive your images through the CLI. Your own cloud-sync software and environment remain outside pixscrub's control.</p></details>
+      <details><summary>Does pixscrub change my original files?</summary><p>Clean and tag write separate copies under the output directory and reject unsafe plans that alias sources. Existing output copies and reports can be replaced. Inspect reads source files without modifying them. Back up important files and review the plan before processing.</p></details>
+      <details><summary>Can I install pixscrub with pip, Homebrew or cargo install pixscrub?</summary><p>The documented installation is from this repository with <code>cargo install --locked --path .</code>, or from an available native workflow archive. The crate is marked <code>publish = false</code>. This project does not document a pip package, Homebrew formula or crates.io installation. Homebrew is used here to install ExifTool on macOS.</p></details>
+      <details><summary>How fast is pixscrub compared with ExifTool?</summary><p>No comparative benchmark is published. pixscrub is a workflow around ExifTool, with parallel workers and batch planning. Measure representative files on your machine using the commands in the speed section; there is no supported files-per-second or speedup claim.</p></details>
+    </section>
+  </main>
+  <footer class="foot"><div><strong>pixscrub</strong> · Rust + ExifTool · Documentation for v0.1.0</div><div class="foot-links"><a href="https://github.com/mrKazzila/pixscrub">Source</a><a href="https://github.com/mrKazzila/pixscrub/issues">Issues</a><a href="llms.txt">LLM reference</a><a href="sitemap.xml">Sitemap</a></div></footer>
+</div>
+</body>
+</html>

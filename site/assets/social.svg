@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#183f36"/>
+  <path d="M850 0h350v630H700Z" fill="#214d41"/>
+  <text x="80" y="110" fill="#d8f278" font-family="monospace" font-size="28">[×] pixscrub / RUST + EXIFTOOL</text>
+  <g fill="#f6f2e8" font-family="sans-serif" font-size="82" font-weight="700"><text x="80" y="265">Share the photo.</text><text x="80" y="365">Keep the backstory.</text></g>
+  <text x="80" y="455" fill="#d6e0d9" font-family="sans-serif" font-size="28">Remove image metadata locally. Keep your originals.</text>
+  <text x="80" y="550" fill="#d8f278" font-family="monospace" font-size="23">macOS · Ubuntu · Windows</text>
+</svg>

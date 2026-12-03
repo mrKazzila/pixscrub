@@ -5,6 +5,19 @@ inspecting metadata through ExifTool. The CLI and its interactive menu run
 without Python or uv. Native builds target macOS Apple Silicon, Ubuntu x86_64
 and Windows x64.
 
+## Project website
+
+The [pixscrub website](https://mrkazzila.github.io/pixscrub/) covers metadata
+privacy, the processing workflow, performance evidence, safety limits and
+installation/usage on each target OS. It becomes available after the first
+successful Pages deployment. Website source is in `site/`; see the
+[GitHub Pages setup guide](docs/GITHUB_PAGES.md) for publication and search
+indexing steps.
+
+pixscrub was created with OpenAI Codex assistance and manual human validation.
+This development disclosure does not imply an independent security audit or
+replace the platform-specific verification evidence linked below.
+
 ## Installation
 
 ExifTool is installed separately; it is not bundled with pixscrub. Reading and
