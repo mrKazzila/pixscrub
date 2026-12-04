@@ -1,38 +1,22 @@
 # Native Rust release builds
 
 The Cargo project lives at the repository root. Release executables are read
-from `target/<triple>/release/`. This document preserves source-project evidence
-from 2026-11-29. No tests, builds, archive checks or CI jobs were run for the
-2026-11-30 import into this repository. Local archives and verification output
-were not imported. Earlier Python results below describe historical checks.
+from `target/<triple>/release/`. The configured targets are:
 
-## Source-project root migration (2026-11-29)
+| Target | Configured runner |
+| --- | --- |
+| `aarch64-apple-darwin` | `macos-15`, ARM64 |
+| `x86_64-unknown-linux-gnu` | `ubuntu-24.04`, x86_64 GNU/glibc |
+| `x86_64-pc-windows-msvc` | `windows-2022`, Windows Server 2022 x64 |
 
-On macOS 27.2.1 ARM64 with ExifTool 13.55,
-`python3 scripts/ci_verify.py --target aarch64-apple-darwin` reportedly completed:
-53 Rust tests, mandatory scenarios, release build and extracted-archive PATH
-checks. Separately, `cargo install --locked --path . --root <tmp>` and running
-the installed binary outside the checkout without Python/uv/Cargo in PATH
-succeeded. Ubuntu and Windows were not run for that migration.
-See [PROJECT_STATE.md](PROJECT_STATE.md) for the later lifecycle-test failure.
+Configuration does not certify platform compatibility. Consult actual workflow
+results and artifacts for the revision being used. No checks were run for this
+documentation update. See [PROJECT_STATE.md](PROJECT_STATE.md) for the unresolved
+lifecycle-test failure.
 
-## Prepared Ubuntu and Windows CI (2026-11-29)
+## CI and release artifacts
 
-**Historical status: jobs prepared; no actual CI execution.** At the time,
-`gh auth status` reported `You are not logged into any GitHub hosts`,
-`gh workflow list --all` required authentication, and the available GitHub
-connector could rerun jobs but could not perform the initial workflow dispatch.
-The then-untracked Rust, script and workflow files were not committed or pushed;
-running an older remote revision would not have checked those changes.
-These are historical statements, not the current repository's commit status.
-
-| Target | Configured runner | Historical execution | Available CI archive |
-| --- | --- | --- | --- |
-| `aarch64-apple-darwin` | `macos-15`, ARM64 | Prepared; separate local macOS checks below | None recorded |
-| `x86_64-unknown-linux-gnu` | `ubuntu-24.04`, x86_64 GNU/glibc | Not run; Linux non-UTF-8 test not executed | None recorded |
-| `x86_64-pc-windows-msvc` | `windows-2022`, Windows Server 2022 x64 | Not run; console Ctrl+C not verified | None recorded |
-
-The existing workflow matrix was reused, including macOS. The workflow supports
+The workflow supports
 manual dispatch and push/pull-request changes to Rust/build files.
 `scripts/ci_verify.py` requires real ExifTool and checks not just Cargo's exit
 status but successful execution of mandatory named tests.
@@ -50,7 +34,7 @@ Linux additionally requires:
 - `directory_symlinks_cannot_escape_or_alias_destinations_even_when_missing`
 - `scan_formats_symlinks_and_workers` (clean/tag suites)
 - `recursive_scan_extensions_links_sorting_and_default_report`
-- `top_level_link_is_resolved_like_typer`
+- `top_level_input_symlink_is_resolved`
 
 Windows additionally requires:
 
@@ -101,33 +85,12 @@ Ubuntu 24.04 builds do not establish compatibility with older glibc versions.
 After publishing the intended revision, dispatch **Native release archives**
 for that ref and wait for its jobs to obtain actual platform results.
 
-During the historical CI preparation, `just lint`, `just type` and `just test`
-(35 Python tests at that stage) passed locally. Ubuntu/Windows Rust tests,
-release builds and smoke checks were not run; the new Windows-only unit test
-was not compiled locally.
-
-## Earlier local release verification (2026-11-29)
-
-| Target | Actual environment | Recorded result |
-| --- | --- | --- |
-| `aarch64-apple-darwin` | macOS 27.2.1, build 26B131, Apple Silicon ARM64 | Built, extracted and checked |
-
-Tools: `rustc 1.99.0 (b940084d7 2026-09-28)`, ExifTool 13.55.
-The local archive was `dist/pixscrub-macos-aarch64-aarch64-apple-darwin.tar.gz`
-with an adjacent `.sha256`. `dist/` is ignored and that archive is not part of
-this import.
-
-Current-layout reproduction commands:
+## Local packaging
 
 ```bash
-cargo test --locked
 cargo build --locked --release --target aarch64-apple-darwin
 python3 scripts/release.py --target aarch64-apple-darwin
 ```
-
-At that earlier stage, 28 Rust tests passed, including the portable real-tool
-check; `just lint` and `just type` passed; `just test` ran 35 Python tests.
-No separate Windows/Linux format/build/check run was performed.
 
 Archive smoke sequence:
 
@@ -142,8 +105,8 @@ Archive smoke sequence:
 7. Use a corrupt JPEG to make real ExifTool fail in tag and clean; verify that
    the previous destination and source remain intact and `.tmp.*` files vanish.
 8. Remove ExifTool from PATH, rerun help, and require platform installation
-   guidance for tag, inspect and clean without creating output. This added
-   scenario had not yet run on Ubuntu/Windows in the historical record.
+   guidance for tag, inspect and clean without creating output. Check actual
+   CI evidence for platform coverage.
 
 ## Portability and destination preservation
 
@@ -168,7 +131,7 @@ ExifTool/replacement errors preserve it and clean temporary files. JSON uses
 covers Unicode/spaces, replacement, corrupt input, replacement failure when the
 destination is a directory, hard links and temporary-file cleanup. A Windows
 case locks the destination with `share_mode(0)`. Missing ExifTool is a failure
-in CI. Legacy Unix shell/Python-stub and `std::os::unix` symlink tests remain
+in CI. Unix shell/Python-stub and `std::os::unix` symlink tests remain
 under `#![cfg(unix)]`; portable real-tool tests and archive checks cover Windows
 instead. Windows symlinks requiring Developer Mode/privileges remain unverified.
 

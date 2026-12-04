@@ -84,7 +84,7 @@ fn records(output: &Output, code: i32) -> Value {
 }
 
 #[test]
-fn file_json_and_explicit_report_match_python_shape() {
+fn file_json_and_explicit_report_match_expected_schema() {
     let f = Fixture::new();
     let file = f.path().join("a ; $(echo unsafe).JPG");
     fs::write(&file, "fixture").unwrap();
@@ -166,7 +166,7 @@ fn recursive_scan_extensions_links_sorting_and_default_report() {
 }
 
 #[test]
-fn top_level_link_is_resolved_like_typer() {
+fn top_level_input_symlink_is_resolved() {
     let f = Fixture::new();
     let file = f.path().join("file.png");
     fs::write(&file, "fixture").unwrap();

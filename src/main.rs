@@ -177,7 +177,7 @@ fn execute(command: Commands) -> std::process::ExitCode {
         | Commands::Tag { path, .. }
         | Commands::Clean { path, .. } => path,
     };
-    // Typer's exists=True, resolve_path=True resolves the top-level symlink too.
+    // Resolve the top-level input symlink before processing.
     let path = match dunce::canonicalize(path) {
         Ok(path) => path,
         Err(error) => {

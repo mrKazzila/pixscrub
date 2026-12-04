@@ -1,4 +1,4 @@
-# tags.md
+# Tag reference
 
 Tag reference draft for `pixscrub tag`, using ExifTool tag names.
 

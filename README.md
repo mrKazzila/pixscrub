@@ -111,7 +111,7 @@ pixscrub --help
 
 For Cargo installation, skip extraction and copying; configure PATH and run the
 two checks. The saved PATH applies to new terminals; `export` / `$env:Path` also
-updates the current process. If an older Python CLI is installed, check executable
+updates the current process. Check executable
 selection with `command -v pixscrub` or `Get-Command pixscrub`.
 
 ## Create a tag template
@@ -212,7 +212,7 @@ and booleans become `True` / `False`.
 Tag keys must be `Comment` or an allowed `GROUP:NAME`, such as `XMP:Title`.
 File pseudo-tags, paths, options, wildcards and read/write operators are rejected.
 NUL is rejected in values on every platform; Windows also rejects CR/LF before
-writing, including for lists and dry-runs. See [tag examples](tags.md).
+writing, including for lists and dry-runs. See [tag examples](docs/TAGS.md).
 
 ### Inspect metadata
 
@@ -372,7 +372,7 @@ Python 3.13 is used only for standard-library development helpers:
 Some Unix tests generate ExifTool stubs using `#!/usr/bin/python3`; those tests
 need `/usr/bin/python3` on macOS/Linux. The shared generated JPEG fixture is
 `tests/fixtures/clean.jpg`. Unicode fixture names and values intentionally remain
-in tests. `tags.md` documents tag examples; use `init` to create `tags.toml`.
+in tests. [Tag reference](docs/TAGS.md) documents tag examples; use `init` to create `tags.toml`.
 
 CI runs on native macOS, Ubuntu and Windows runners for Rust/build changes,
 pull requests and manual dispatch. It runs tests, builds the release, packages
@@ -389,15 +389,5 @@ python3 scripts/release.py --target aarch64-apple-darwin
 On Windows use `python` and `x86_64-pc-windows-msvc`; on Ubuntu use
 `x86_64-unknown-linux-gnu`. See the [CLI reference](docs/CLI.md),
 [project state and known limitations](docs/PROJECT_STATE.md),
-[release evidence](docs/RELEASE_BUILDS.md) and
-[historical clean verification](docs/RUST_CLEAN_VERIFICATION.md).
-
-## Import provenance
-
-The Rust implementation, tests, fixture and development tooling were imported
-from `my-pixscrub` at `9e08cef`. This repository retains its own initial commit
-and independent Git history. Documentation, init messages and embedded templates
-are in English. Historical verification records describe source-project runs;
-they do not certify this import. Tests, lint, formatting and builds were not run
-as part of the import. The source records an unresolved Ctrl+C lifecycle-test
-failure; see [project state](docs/PROJECT_STATE.md).
+[release builds](docs/RELEASE_BUILDS.md) and
+[clean verification scenarios](docs/RUST_CLEAN_VERIFICATION.md).

@@ -40,7 +40,7 @@ def main() -> None:
             "directory_symlinks_cannot_escape_or_alias_destinations_even_when_missing",
             "scan_formats_symlinks_and_workers",
             "recursive_scan_extensions_links_sorting_and_default_report",
-            "top_level_link_is_resolved_like_typer",
+            "top_level_input_symlink_is_resolved",
         ]
     if sys.platform == "win32":
         required += [

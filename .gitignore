@@ -27,3 +27,6 @@ __pycache__/
 .idea/
 .vscode/
 *.log
+
+# Personal working notes
+/.local-notes/

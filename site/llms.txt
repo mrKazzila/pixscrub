@@ -12,7 +12,7 @@ Documentation version: 0.1.0
 - [Overview and installation](https://github.com/mrKazzila/pixscrub/blob/main/README.md)
 - [CLI reference](https://github.com/mrKazzila/pixscrub/blob/main/docs/CLI.md)
 - [Current state and known limitations](https://github.com/mrKazzila/pixscrub/blob/main/docs/PROJECT_STATE.md)
-- [Native build evidence](https://github.com/mrKazzila/pixscrub/blob/main/docs/RELEASE_BUILDS.md)
+- [Native release builds](https://github.com/mrKazzila/pixscrub/blob/main/docs/RELEASE_BUILDS.md)
 - [Installation by OS](https://mrkazzila.github.io/pixscrub/#install)
 - [Safety boundaries](https://mrkazzila.github.io/pixscrub/#safety)
 - [Performance and measurement](https://mrkazzila.github.io/pixscrub/#speed)
@@ -65,8 +65,8 @@ upload/telemetry flow; ExifTool runs with the invoking user's permissions.
 Metadata cleaning does not anonymize visible content, names or filesystem data.
 Reports and inspect JSON can expose sensitive paths, metadata and applied tags.
 PDF edits via ExifTool are reversible and are not secure redaction.
-The source-project record contains an unresolved Ctrl+C lifecycle-test failure.
-Historical verification is not current-checkout or cross-platform certification.
+The project documents an unresolved Ctrl+C lifecycle-test failure.
+Recorded checks do not certify every revision or platform.
 
 ## Development provenance
 
